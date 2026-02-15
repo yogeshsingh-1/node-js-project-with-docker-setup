@@ -1,0 +1,35 @@
+version: "3.1"
+services:
+  backend:
+    build: ./Backend
+    ports:
+      - "4000:4000"
+    depends_on:
+      - db
+    networks:
+      - app_network
+
+  frontend:
+    build: ./Frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    networks:
+      - app_network
+
+  db:
+    image: mongo:7.0
+    ports:
+      - "8000:27017"
+    volumes:
+      - db_mongo:/data/db
+    networks:
+      - app_network
+
+volumes:
+  db_mongo:
+
+networks:
+  app_network:
+    driver: bridge
